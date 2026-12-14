@@ -1,0 +1,10 @@
+node_modules/
+target/
+out/
+dist/
+*.exe
+*.db
+.env
+.env.*
+!.env.example
+*.log

@@ -1,0 +1,90 @@
+.desk {
+  min-width: 0;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.desk:hover {
+  transform: translateY(-2px);
+}
+
+.stateBar {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.working {
+  background: var(--color-success-6);
+}
+
+.waiting {
+  background: var(--color-warning-6);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.error {
+  background: var(--color-danger-6);
+}
+
+.idle,
+.done {
+  background: var(--color-fill-4);
+}
+
+.sleeping {
+  background: transparent;
+  border: 1px dashed var(--color-border-3);
+}
+
+.typing {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.typing span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-success-6);
+  animation: blink 1s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk,
+  .waiting,
+  .typing span {
+    animation: none;
+    transition: none;
+  }
+}
